@@ -17,6 +17,8 @@ export default function MediaSection() {
             src="https://i.imgur.com/xmCAKrt.jpg"
             alt="A cultura que a gente vive"
             fill
+            unoptimized
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
@@ -37,7 +39,8 @@ export default function MediaSection() {
                 src={item.img}
                 alt={item.title}
                 fill
-                className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
+                sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
               <p className="relative z-10 text-[11px] text-[#ccc]">{item.title}</p>

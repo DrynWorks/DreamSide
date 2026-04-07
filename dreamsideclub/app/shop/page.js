@@ -40,6 +40,8 @@ export default function ShopPage() {
                 src={p.img}
                 alt={p.title}
                 fill
+                unoptimized
+                sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>

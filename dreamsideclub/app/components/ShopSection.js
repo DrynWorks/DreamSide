@@ -24,7 +24,9 @@ export default function ShopSection() {
               src={p.img}
               alt={p.title}
               fill
-              className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
+              unoptimized
+              sizes="(max-width: 768px) 50vw, 25vw"
+            className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
             <div className="absolute inset-0 bg-[#8B0000] opacity-0 group-hover:opacity-10 transition-opacity"></div>
