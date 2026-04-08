@@ -15,6 +15,11 @@ const artworks = [
   { title: "Arte 09", tag: "Arte", img: "https://i.imgur.com/TySzDEx.jpg" },
 ];
 
+export const metadata = {
+  title: "Media",
+  description: "Galeria visual do DreamSide Club com arte, imagens e atmosfera da marca.",
+};
+
 export default function MediaPage() {
   return (
     <main className="bg-[#0a0a0a] min-h-screen text-white">
@@ -23,7 +28,7 @@ export default function MediaPage() {
         <div className="flex items-center gap-4 mb-6">
           <h1 className="font-['Bebas_Neue'] text-4xl tracking-[3px] text-white">MEDIA</h1>
           <div className="flex-1 h-px bg-[#1a1a1a]"></div>
-          <span className="text-[9px] tracking-[2px] uppercase text-[#8B0000]">{artworks.length} peças</span>
+          <span className="text-[9px] tracking-[2px] uppercase text-[#8B0000]">{artworks.length} pecas</span>
         </div>
 
         <p className="text-[11px] tracking-[2px] uppercase text-[#666] mb-8 max-w-xl">

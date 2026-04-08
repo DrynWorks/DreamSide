@@ -4,15 +4,20 @@ import Footer from "../components/Footer";
 import MusicPlayer from "../components/MusicPlayer";
 
 const products = [
-  { tag: "Camiseta", title: "Dream Vol.1 — Preta", price: "R$ 129,00", img: "https://i.imgur.com/9qCKpr1.jpg" },
-  { tag: "Moletom", title: "Dream Vol.1 — Cinza", price: "R$ 249,00", img: "https://i.imgur.com/RabYoho.jpg" },
-  { tag: "Acessório", title: "Colar Dream", price: "R$ 79,00", img: "https://i.imgur.com/ia85RJe.jpg" },
-  { tag: "Boné", title: "Dream Classic", price: "R$ 99,00", img: "https://i.imgur.com/6hbQrNu.jpg" },
-  { tag: "Camiseta", title: "Dream Vol.2 — Branca", price: "R$ 129,00", img: "https://i.imgur.com/ymBgr04.jpg" },
+  { tag: "Camiseta", title: "Dream Vol.1 | Preta", price: "R$ 129,00", img: "https://i.imgur.com/9qCKpr1.jpg" },
+  { tag: "Moletom", title: "Dream Vol.1 | Cinza", price: "R$ 249,00", img: "https://i.imgur.com/RabYoho.jpg" },
+  { tag: "Acessorio", title: "Colar Dream", price: "R$ 79,00", img: "https://i.imgur.com/ia85RJe.jpg" },
+  { tag: "Bone", title: "Dream Classic", price: "R$ 99,00", img: "https://i.imgur.com/6hbQrNu.jpg" },
+  { tag: "Camiseta", title: "Dream Vol.2 | Branca", price: "R$ 129,00", img: "https://i.imgur.com/ymBgr04.jpg" },
   { tag: "Moletom", title: "Dream Oversized", price: "R$ 289,00", img: "https://i.imgur.com/XzlBwhd.jpg" },
   { tag: "Camiseta", title: "Dream Art Edition", price: "R$ 149,00", img: "https://i.imgur.com/TMuP0wT.jpg" },
-  { tag: "Acessório", title: "Bolsa Dream", price: "R$ 189,00", img: "https://i.imgur.com/w0nEkHP.jpg" },
+  { tag: "Acessorio", title: "Bolsa Dream", price: "R$ 189,00", img: "https://i.imgur.com/w0nEkHP.jpg" },
 ];
+
+export const metadata = {
+  title: "Shop",
+  description: "Drop 001 do DreamSide Club com pecas conceituais e contato direto para pedido.",
+};
 
 export default function ShopPage() {
   return (
@@ -26,7 +31,7 @@ export default function ShopPage() {
         </div>
 
         <p className="text-[11px] tracking-[2px] uppercase text-[#666] mb-8 max-w-xl">
-          Drop 001 — Dreamside Club. Peças limitadas. Clique pra pedir.
+          Drop 001 | Dreamside Club. Pecas limitadas. Clique para pedir.
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[2px]">
@@ -49,7 +54,7 @@ export default function ShopPage() {
               <p className="relative z-10 text-[8px] tracking-[2px] uppercase text-[#8B0000] mb-1">{p.tag}</p>
               <p className="relative z-10 text-[12px] font-medium text-white mb-1">{p.title}</p>
               <p className="relative z-10 text-[10px] tracking-[1px] text-[#ccc]">{p.price}</p>
-              <p className="relative z-10 text-[8px] tracking-[2px] uppercase text-[#8B0000] mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Pedir →</p>
+              <p className="relative z-10 text-[8px] tracking-[2px] uppercase text-[#8B0000] mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Pedir -&gt;</p>
             </a>
           ))}
         </div>

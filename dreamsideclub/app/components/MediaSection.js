@@ -1,52 +1,68 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const cards = [
+  {
+    title: "Dreamside Club",
+    label: "Destaque",
+    text: "Espaco para capa, frame principal ou editorial.",
+    img: "https://i.imgur.com/xmCAKrt.jpg",
+    large: true,
+  },
+  {
+    title: "Arte",
+    label: "Visual",
+    text: "Textura e composicao.",
+    img: "https://i.imgur.com/F5oGi68.jpg",
+  },
+  {
+    title: "Backstage",
+    label: "Processo",
+    text: "Preview e bastidor.",
+    img: "https://i.imgur.com/d1GKPz3.jpg",
+  },
+];
+
 export default function MediaSection() {
   return (
-    <section className="px-6 md:px-8 py-10 pt-0">
-      <div className="flex items-center gap-4 mb-6">
-        <h2 className="font-['Bebas_Neue'] text-3xl tracking-[3px] text-white">MEDIA</h2>
-        <div className="flex-1 h-px bg-[#1a1a1a]"></div>
-        <Link href="/media" className="text-[9px] tracking-[2px] uppercase text-[#8B0000] hover:text-white transition-colors">Ver tudo →</Link>
+    <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.32em] text-[#d55d49]">Media</p>
+          <h2 className="mt-2 text-2xl font-semibold uppercase tracking-[-0.04em] text-white md:text-3xl">
+            Galeria de apoio
+          </h2>
+        </div>
+        <Link
+          href="/media"
+          className="w-fit rounded-full border border-white/10 px-4 py-2.5 text-[10px] uppercase tracking-[0.22em] text-white/65"
+        >
+          Ver tudo
+        </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[2px]">
-        {/* Card grande */}
-        <div className="relative bg-[#111] h-[240px] flex items-end p-6 cursor-pointer overflow-hidden group">
-          <Image
-            src="https://i.imgur.com/xmCAKrt.jpg"
-            alt="A cultura que a gente vive"
-            fill
-            unoptimized
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-          <div className="relative z-10">
-            <p className="text-[8px] tracking-[3px] uppercase text-[#8B0000] mb-2">Destaque</p>
-            <h3 className="font-['Bebas_Neue'] text-3xl text-white leading-tight">DREAMSIDE<br />CLUB</h3>
-          </div>
-        </div>
-
-        {/* Dois cards menores */}
-        <div className="grid grid-rows-2 gap-[2px]">
-          {[
-            { title: "Arte", img: "https://i.imgur.com/F5oGi68.jpg" },
-            { title: "Arte", img: "https://i.imgur.com/d1GKPz3.jpg" },
-          ].map((item, i) => (
-            <div key={i} className="relative bg-[#111] flex items-end p-4 cursor-pointer overflow-hidden group min-h-[118px]">
-              <Image
-                src={item.img}
-                alt={item.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-              <p className="relative z-10 text-[11px] text-[#ccc]">{item.title}</p>
+      <div className="grid gap-2 lg:grid-cols-[1.15fr_0.85fr]">
+        {cards.map((item) => (
+          <article
+            key={item.title}
+            className={`group relative overflow-hidden rounded-[18px] border border-white/8 bg-[#101010] ${item.large ? "min-h-[300px]" : "min-h-[148px]"}`}
+          >
+            <Image
+              src={item.img}
+              alt={item.title}
+              fill
+              unoptimized
+              sizes={item.large ? "(max-width: 768px) 100vw, 58vw" : "(max-width: 768px) 100vw, 42vw"}
+              className="object-cover opacity-64 transition-all duration-700 group-hover:scale-105 group-hover:opacity-86"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.1)_25%,rgba(0,0,0,0.78)_100%)]"></div>
+            <div className="relative z-10 flex h-full flex-col justify-end p-4">
+              <p className="text-[9px] uppercase tracking-[0.22em] text-[#d77766]">{item.label}</p>
+              <h3 className="mt-2 text-lg text-white">{item.title}</h3>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#d6d0c8]/80">{item.text}</p>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

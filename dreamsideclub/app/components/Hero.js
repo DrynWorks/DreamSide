@@ -1,60 +1,67 @@
 import Link from "next/link";
-import Image from "next/image";
+
+const metrics = [
+  { label: "Mood", value: "Noturno" },
+  { label: "Forma", value: "Limpa" },
+  { label: "Base", value: "Em construcao" },
+];
 
 export default function Hero() {
   return (
-    <div className="relative h-[480px] md:h-[560px] flex items-end px-8 pb-12 border-b-2 border-[#8B0000] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1a0000] via-[#0a0a0a] to-black"></div>
+    <section className="relative overflow-hidden border-b border-white/6">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(139,0,0,0.2),transparent_24%),linear-gradient(180deg,#080808_0%,#0a0a0a_100%)]"></div>
+      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.34em] text-[#d55d49]">
+              Temporada 01 | Base visual
+            </p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-semibold uppercase leading-[0.96] tracking-[-0.05em] text-white sm:text-5xl md:text-6xl">
+              DreamSide
+              <br />
+              mais contido,
+              <br />
+              mais vivo.
+            </h1>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/52">
+              A ideia agora e segurar escala, baixar ruido visual e deixar espaco
+              para o conteudo real entrar sem competir com o layout.
+            </p>
 
-      {/* Logo de fundo sutil */}
-      <div className="absolute right-[-80px] top-1/2 -translate-y-1/2 opacity-[0.08] pointer-events-none">
-        <Image src="/logo.png" alt="" width={600} height={600} className="object-contain" />
-      </div>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <Link
+                href="/shop"
+                className="rounded-full bg-[#8B0000] px-5 py-3 text-[10px] uppercase tracking-[0.24em] text-white"
+              >
+                Ver drop
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-full border border-white/10 px-5 py-3 text-[10px] uppercase tracking-[0.24em] text-white/72"
+              >
+                Criar conta
+              </Link>
+            </div>
+          </div>
 
-      {/* Grid */}
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(0deg,transparent,transparent 39px,#222 39px,#222 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,#222 39px,#222 40px)",
-        }}
-      ></div>
-
-      {/* Brilho vermelho */}
-      <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-[#8B0000] opacity-10 rounded-full blur-[120px]"></div>
-
-      {/* Conteúdo */}
-      <div className="relative z-10 flex flex-col md:flex-row items-start md:items-end md:justify-between w-full gap-6">
-        <div>
-          <p className="text-[9px] tracking-[4px] uppercase text-[#8B0000] mb-3">
-            Temporada 01 — Drop 001
-          </p>
-          <h1 className="font-['Bebas_Neue'] text-[80px] md:text-[120px] leading-[0.85] tracking-wider text-white mb-4">
-            DREAM
-            <br />
-            <span className="text-[#8B0000]">SIDE</span>
-          </h1>
-          <p className="text-[11px] tracking-[3px] uppercase text-[#777] max-w-sm">
-            Viva o lado que você sonha. Streetwear, arte e cultura de dentro pra fora.
-          </p>
+          <div className="grid gap-2.5">
+            <div className="rounded-[18px] border border-white/8 bg-white/[0.02] p-5">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-white/36">Direcao</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#d8d0c7]">
+                Menos fonte gigante, menos bloco pesado. O foco agora passa a ser o que voce publicar.
+              </p>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              {metrics.map((metric) => (
+                <div key={metric.label} className="rounded-[16px] border border-white/8 bg-white/[0.02] p-4">
+                  <p className="text-[9px] uppercase tracking-[0.22em] text-white/32">{metric.label}</p>
+                  <p className="mt-3 text-sm text-white">{metric.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-
-        <div className="flex flex-col gap-3 items-start md:items-end">
-          <Link
-            href="/shop"
-            className="bg-[#8B0000] text-white text-[9px] tracking-[3px] uppercase px-8 py-4 hover:bg-[#a00000] transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_#000]"
-          >
-            Ver Coleção →
-          </Link>
-          <Link
-            href="/about"
-            className="bg-transparent text-white text-[9px] tracking-[3px] uppercase px-8 py-4 border border-[#2a2a2a] hover:border-[#8B0000] hover:text-[#8B0000] transition-colors"
-          >
-            Sobre a Marca
-          </Link>
-        </div>
       </div>
-    </div>
+    </section>
   );
 }
